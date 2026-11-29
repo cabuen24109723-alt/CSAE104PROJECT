@@ -27,7 +27,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://cabuen24109723-alt.github.io/CSAE104PROJECT/week2/
     runs-on: ubuntu-latest
     needs: build
     steps:
