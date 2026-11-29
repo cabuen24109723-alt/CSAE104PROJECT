@@ -1,14 +1,16 @@
 :root {
-  --brand: #1d4e89;
-  --brand-soft: #e0ecf8;
+  --brand: #1c3592;
+  --brand-dark: #101c5c;
+  --brand-soft: #e3e8fb;
+  --gold: #f2c14e;
   --surface: #ffffff;
-  --page: #f4f7fa;
-  --text: #1f2933;
-  --border: #d9e2ec;
+  --page: #f3f5fc;
+  --text: #161a33;
+  --border: #d5dbf0;
   --radius: 8px;
-  --shadow-sm: 0 1px 3px rgba(16, 42, 67, 0.12), 0 1px 2px rgba(16, 42, 67, 0.08);
-  --shadow-md: 0 4px 12px rgba(16, 42, 67, 0.14);
-  --shadow-lg: 0 14px 28px rgba(16, 42, 67, 0.2);
+  --shadow-sm: 0 1px 3px rgba(20, 32, 100, 0.14), 0 1px 2px rgba(20, 32, 100, 0.08);
+  --shadow-md: 0 4px 12px rgba(20, 32, 100, 0.16);
+  --shadow-lg: 0 14px 28px rgba(20, 32, 100, 0.24);
 }
 
 * { box-sizing: border-box; }
@@ -28,7 +30,7 @@ body {
 }
 
 header {
-  background: var(--brand);
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand) 60%, #2f4fc4);
   color: white;
   padding: 16px 24px;
   display: flex;
@@ -36,7 +38,8 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  box-shadow: 0 6px 18px rgba(16, 42, 67, 0.35);
+  box-shadow: 0 6px 18px rgba(16, 28, 92, 0.4);
+  border-bottom: 3px solid var(--gold);
   position: relative;
   z-index: 1;
 }
@@ -67,8 +70,8 @@ header {
 .auth-btn,
 .auth button.auth-btn {
   display: inline-block;
-  background: white;
-  color: var(--brand);
+  background: var(--gold);
+  color: var(--brand-dark);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -82,7 +85,7 @@ header {
 
 .auth-btn:hover,
 .auth button.auth-btn:hover {
-  background: var(--brand-soft);
+  background: #ffd978;
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
 }
@@ -142,6 +145,7 @@ aside {
 .notice {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 4px solid var(--brand);
   border-radius: var(--radius);
   padding: 16px;
   margin-bottom: 0;
@@ -156,6 +160,8 @@ aside {
 
 .tag {
   background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
   border-radius: 4px;
   padding: 2px 8px;
   font-size: 0.85rem;
@@ -168,7 +174,7 @@ footer {
 
 table { border-collapse: collapse; width: 100%; background: var(--surface); box-shadow: var(--shadow-sm); }
 th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-th { background: var(--brand-soft); }
+th { background: var(--brand-soft); color: var(--brand-dark); }
 
 input, select, textarea {
   width: 100%;
@@ -190,7 +196,7 @@ button {
   cursor: pointer;
   box-shadow: var(--shadow-sm);
 }
-button:hover { background: #163b69; }
+button:hover { background: var(--brand-dark); }
 
 @media (min-width: 600px) {
   .notices { grid-template-columns: repeat(2, 1fr); }
@@ -211,4 +217,58 @@ button:hover { background: #163b69; }
   main   { grid-area: main; }
   aside  { grid-area: aside; margin-top: 24px; padding-right: 16px; }
   footer { grid-area: footer; }
+}
+
+.notice h2 { color: var(--brand-dark); margin-top: 0; }
+aside h2 { color: var(--brand-dark); }
+footer { color: var(--brand-dark); }
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: linear-gradient(160deg, var(--brand-dark), var(--brand) 60%, #2f4fc4);
+  color: white;
+  text-align: center;
+  animation: splash-out 0.6s ease 2s forwards;
+}
+
+.splash h1 { margin: 0; font-size: 1.75rem; }
+
+.splash-logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 16px 40px rgba(0, 0, 0, 0.4);
+  animation: logo-in 0.8s ease both;
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes logo-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo, .loader { animation: none; }
 }
