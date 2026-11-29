@@ -34,31 +34,6 @@ body {
   place-content: center; justify-items: center;
 }
 
-#splash {
-  background: linear-gradient(160deg, #101c5c, #1c3592 60%, #2f4fc4);
-  color: #ffffff;
-}
-
-.splash-logo {
-  width: 140px; height: 140px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 16px 40px rgba(0, 0, 0, 0.4);
-}
-
-.logo { font-size: 2.25rem; margin: 0; }
-
-.loader {
-  width: 40px; height: 40px;
-  border: 4px solid rgba(255, 255, 255, 0.25);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
 .card {
   display: grid; gap: 0.75rem; padding: 1.75rem;
   width: min(90vw, 340px); border-radius: 14px;
